@@ -1,0 +1,143 @@
+{
+ "updated": "2026-12-09",
+ "products": [
+  {
+   "name": "Pouch Standar (21×14×5cm)",
+   "category": "Bags & Pouches",
+   "price": 38500,
+   "photo": "foto/pouch-standar-07.jpg"
+  },
+  {
+   "name": "Pouch Large (27×18×7cm)",
+   "category": "Bags & Pouches",
+   "price": 49000,
+   "photo": "foto/pouch-large-05.jpg"
+  },
+  {
+   "name": "Canvas Tote Bag – Leather Handle",
+   "category": "Bags & Pouches",
+   "price": 99000,
+   "photo": "foto/canvas-tote-02.jpg"
+  },
+  {
+   "name": "Foldable Shopping Bag",
+   "category": "Bags & Pouches",
+   "price": 49000,
+   "photo": "foto/tas-lipat-01.jpg"
+  },
+  {
+   "name": "Mug Custom 360ml",
+   "category": "Drinkware",
+   "price": 89000,
+   "photo": "foto/mug-custom-03.jpg"
+  },
+  {
+   "name": "Tumbler Mini (300ml)",
+   "category": "Drinkware",
+   "price": 119000,
+   "photo": "foto/tumbler-mini-02.jpg"
+  },
+  {
+   "name": "Tumbler Mj 500ml",
+   "category": "Drinkware",
+   "price": 149000,
+   "photo": "foto/tumbler-mj-04.jpg"
+  },
+  {
+   "name": "Tumbler Ty 500ml",
+   "category": "Drinkware",
+   "price": 159000,
+   "photo": "foto/tumbler-ty-03.jpg"
+  },
+  {
+   "name": "Tumbler 650ml",
+   "category": "Drinkware",
+   "price": 189000,
+   "photo": "foto/tumbler-650-02.jpg"
+  },
+  {
+   "name": "Tumbler Milky 330ml",
+   "category": "Drinkware",
+   "price": 129000,
+   "photo": "foto/tumbler-milky-02.jpg"
+  },
+  {
+   "name": "Ballpoint Custom",
+   "category": "Stationery",
+   "price": 10000,
+   "photo": "foto/ballpoint-01.jpg"
+  },
+  {
+   "name": "Notebook Hardcover A5 (Jilid Ring)",
+   "category": "Stationery",
+   "price": 89000,
+   "photo": "foto/notebook-ring-01.jpg"
+  },
+  {
+   "name": "Notebook Hardcover A5",
+   "category": "Stationery",
+   "price": 89000,
+   "photo": "foto/notebook-hc-01.jpg"
+  },
+  {
+   "name": "Mukenah Rayon",
+   "category": "Prayer Essentials",
+   "price": 150000,
+   "photo": "foto/mukenah-rayon-01.jpg"
+  },
+  {
+   "name": "Mukenah Premium Silk",
+   "category": "Prayer Essentials",
+   "price": 375000,
+   "photo": "foto/mukenah-silk-01.jpg"
+  },
+  {
+   "name": "Al-Quran Custom (Size A5)",
+   "category": "Prayer Essentials",
+   "price": 125000,
+   "photo": "foto/quran-01.jpg"
+  },
+  {
+   "name": "Sajadah Travel Size (35×60cm)",
+   "category": "Prayer Essentials",
+   "price": 50000,
+   "photo": "foto/sajadah-02.jpg"
+  },
+  {
+   "name": "Sajadah Medium Size (50×100cm)",
+   "category": "Prayer Essentials",
+   "price": 99000,
+   "photo": "foto/set-22.jpg"
+  },
+  {
+   "name": "Hardbox + Paperbag",
+   "category": "Packaging",
+   "price": 70000,
+   "photo": "foto/hardbox-11.jpg"
+  },
+  {
+   "name": "Mika Bag Medium",
+   "category": "Packaging",
+   "price": 20000,
+   "photo": "foto/set-03.jpg"
+  },
+  {
+   "name": "Mini Ribbon Drawer Hardbox (20×10×20cm)",
+   "category": "Packaging",
+   "price": 55000,
+   "photo": "foto/hardbox-04.jpg"
+  },
+  {
+   "name": "Paperbag Custom",
+   "category": "Packaging",
+   "price": 22000,
+   "photo": "foto/set-01.jpg"
+  },
+  {
+   "name": "Ribbon Drawer Hardbox (30×10×20cm)",
+   "category": "Packaging",
+   "price": 65000,
+   "photo": "foto/hardbox-01.jpg"
+  }
+ ]
+}
