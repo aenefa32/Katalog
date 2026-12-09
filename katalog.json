@@ -68,6 +68,12 @@
    "photo": "foto/ballpoint-01.jpg"
   },
   {
+   "name": "Kipas Portable",
+   "category": "Stationery",
+   "price": 99000,
+   "photo": "foto/kipas-01.jpg"
+  },
+  {
    "name": "Notebook Hardcover A5 (Jilid Ring)",
    "category": "Stationery",
    "price": 89000,

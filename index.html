@@ -148,6 +148,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offs
 {"n":"Tumbler 650ml","c":"Drinkware","p":189000,"f":"tumbler-650"},
 {"n":"Tumbler Milky 330ml","c":"Drinkware","p":129000,"f":"tumbler-milky"},
 {"n":"Ballpoint Custom","c":"Stationery","p":10000,"f":"ballpoint"},
+{"n":"Kipas Portable","c":"Stationery","p":99000,"f":"kipas"},
 {"n":"Notebook Hardcover A5 (Jilid Ring)","c":"Stationery","p":89000,"f":"notebook-ring"},
 {"n":"Notebook Hardcover A5","c":"Stationery","p":89000,"f":"notebook-hc"},
 {"n":"Mukenah Rayon","c":"Prayer Essentials","p":150000,"f":"mukenah-rayon"},
@@ -168,8 +169,8 @@ const FOTO={"tas-lipat":mk('tas-lipat',15),"canvas-tote":mk('canvas-tote',7),"tu
 const SETN=['Set Pulau & Budaya','Set Wisuda','Set Pink Sumatra','Set Terima Kasih Guru','Set Loreng Hijau','Set Warna Pastel','Set Sekolah Ceria','Set Hitam Elegan','Set Clear Bag Biru','Set Box Peach','Set Guru Les','Set Biru Dirgantara','Set Jepang Ceria','Set Notebook Ungu','Set Notebook Hijau','S16','S17','S18','S19','S20','S21'],SC='Contoh Hampers Set',sf=i=>'foto/set-'+String(i).padStart(2,'0')+'.jpg';
 SETN.forEach((n,i)=>FOTO['set-'+(i+1)]=[sf(i+1)]);
 FOTO['pk-paperbag']=[1,4].map(sf).concat(['foto/paperbag-03.jpg']);FOTO['pk-mika']=[3,9,12,13,14,15,11].map(sf);FOTO['pk-hardbox']=[8,10].map(sf);
-const SETS=SETN.map((n,i)=>({n,c:SC,f:'set-'+(i+1),np:1,g:1}));
-FOTO['prayer-set']=mk('prayer-set',10).concat(['foto/set-23.jpg']);FOTO['quran']=mk('quran',6);FOTO['mukenah-silk']=mk('mukenah-silk',1);FOTO['mukenah-rayon']=mk('mukenah-rayon',1);FOTO['ballpoint']=mk('ballpoint',1);FOTO['sajadah']=['foto/sajadah-02.jpg','foto/sajadah-03.jpg'];FOTO['sajadah-m']=['foto/set-22.jpg','foto/sajadah-01.jpg'];const hb=i=>'foto/hardbox-'+String(i).padStart(2,'0')+'.jpg';FOTO['hardbox']=[11,12,13,14,15].map(hb);FOTO['pk-hardbox']=[1,5,6,7,8,2,3].map(hb).concat([sf(8)]);FOTO['hardbox'].push(sf(10),hb(16),hb(17));FOTO['pk-mini']=[4,9,10].map(hb);const PSET={n:'Prayer Set',c:'Prayer Essentials',f:'prayer-set',np:1};
+const SETS=SETN.map((n,i)=>({n,c:SC,f:'set-'+(i+1),np:1,g:1}));SETS.push({n:'Set Hijau Mint',c:SC,f:'set-hm',np:1,g:1});FOTO['set-hm']=['foto/set-24.jpg'];
+FOTO['prayer-set']=mk('prayer-set',10).concat(['foto/set-23.jpg']);FOTO['quran']=mk('quran',6);FOTO['mukenah-silk']=mk('mukenah-silk',1);FOTO['mukenah-rayon']=mk('mukenah-rayon',1);FOTO['ballpoint']=mk('ballpoint',1);FOTO['kipas']=['foto/kipas-01.jpg'];FOTO['sajadah']=['foto/sajadah-02.jpg','foto/sajadah-03.jpg'];FOTO['sajadah-m']=['foto/set-22.jpg','foto/sajadah-01.jpg'];const hb=i=>'foto/hardbox-'+String(i).padStart(2,'0')+'.jpg';FOTO['hardbox']=[11,12,13,14,15].map(hb);FOTO['pk-hardbox']=[1,5,6,7,8,2,3].map(hb).concat([sf(8)]);FOTO['hardbox'].push(sf(10),hb(16),hb(17));FOTO['pk-mini']=[4,9,10].map(hb);const PSET={n:'Prayer Set',c:'Prayer Essentials',f:'prayer-set',np:1};
 const COVER={"pouch-standar":7,"pouch-large":5,"tas-lipat":1,"canvas-tote":2,"mug-custom":3,"tumbler-mini":2,"tumbler-ty":3,"tumbler-mj":4,"tumbler-650":2,"tumbler-milky":2};
 Object.keys(COVER).forEach(k=>{const a=FOTO[k],c=a.splice(COVER[k]-1,1);a.unshift(...c)});{const a=FOTO['tas-lipat'];a.splice(1,0,a.pop())}
 const rp=n=>'Rp '+n.toLocaleString('id-ID');
