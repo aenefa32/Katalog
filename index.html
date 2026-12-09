@@ -213,21 +213,22 @@ s.append(E('p','hint','Admin akan mengecek pesananmu dan mengirim invoice lewat 
 const back=E('button','cp2','← Lanjut pilih produk');back.type='button';back.onclick=()=>{tab='Produk';draw();window.scrollTo(0,0)};s.append(back);m.append(s);
 f.querySelectorAll('input,textarea').forEach(e=>e.oninput=cUpd);cUpd()}
 function cUpd(){const ids=Object.keys(CART).filter(i=>D[i]);if(!ids.length)return;const sm=document.getElementById('csum');if(sm)sm.innerHTML='<p><b>Total ('+cCount()+' item)</b><span class="tot">'+rp(cTotal())+'</span></p>';
-const nm=(document.getElementById('cn')||{}).value||'',al=(document.getElementById('ca')||{}).value||'',ds=(document.getElementById('cd')||{}).value||'';
-const t=['Hai admin, saya mau pesan:','',...ids.map(i=>'• '+D[i].n+' × '+CART[i]+' = '+rp(D[i].p*CART[i])),'','Total: '+rp(cTotal()),'','Nama: '+(nm.trim()||'(isi nama)'),'Alamat pengiriman: '+(al.trim()||'(isi alamat lengkap)'),'Desain: '+(ds.trim()||'(tulis dan jelaskan permintaan desain sesuai keinginanmu)')].join('\n');
+const t=orderTxt(ids.map(i=>'• '+D[i].n+' × '+CART[i]+' = '+rp(D[i].p*CART[i])),['Total: '+rp(cTotal())]);
 const a=document.getElementById('cwa');if(a)a.href='https://wa.me/6282234311991?text='+encodeURIComponent(t)}
+function custBlock(){const g=id=>((document.getElementById(id)||{}).value||'').trim();return{nm:g('cn')||g('hn'),al:g('ca')||g('ha'),ds:g('cd')||g('hd')}}
+function orderTxt(lines,tail){const c=custBlock();return['Hai admin, saya mau pesan:','','Nama: '+(c.nm||'(isi nama)'),'Alamat pengiriman: '+(c.al||'(isi alamat lengkap)'),'','Pesanan:',...lines,'',...tail,'','Desain: '+(c.ds||'(tulis dan jelaskan permintaan desain sesuai keinginanmu)')].join('\n')}
 function viewPack(m){const s=E('section','cs p3');s.append(E('h2','','Packaging'));s.append(grid(pks));m.append(s)}
 function stepper(k,get,set){const s=E('div','st'),o=E('output','',get());
 [['−',-1],['+',1]].forEach(([t,d],i)=>{const b=E('button','',t);b.type='button';b.setAttribute('aria-label',d<0?'Kurangi':'Tambah');b.onclick=()=>{set(Math.max(0,get()+d));o.textContent=get();calc()};s.append(i?o:b);if(i)s.append(b)});
 s.insertBefore(o,s.children[1]);return s}
-let sumEl;
+let sumEl;const HV={};
 function calc(){const sel=items.filter((x,i)=>q[i]>0).map(x=>[x,q[items.indexOf(x)]]);
 const isi=sel.reduce((a,[x,n])=>a+x.p*n,0),pk=pkSel.pk!=null?pks[pkSel.pk]:null,per=isi+(pk?pk.p:0),tot=per*pkSel.n;
 let h='';sel.forEach(([x,n])=>h+='<p><span>'+esc(x.n)+' × '+n+'</span><span>'+rp(x.p*n)+'</span></p>');
 if(pk)h+='<p><span>'+esc(pk.n)+'</span><span>'+rp(pk.p)+'</span></p>';
 if(!sel.length&&!pk)h='<p class="hint">Pilih isi hampers dan packaging.</p>';
 else h+='<hr style="border:0;border-top:1px solid var(--line)"><p><b>Harga per hampers</b><b>'+rp(per)+'</b></p><p><span>Jumlah hampers</span><span>'+pkSel.n+'</span></p><p><b>Total</b><span class="tot">'+rp(tot)+'</span></p>';
-sumEl.innerHTML=h;window._txt=['Hai admin, pesan Hampers set dengan isi produk:','',...sel.map(([x,n])=>'• '+x.n+' × '+n+' = '+rp(x.p*n)),pk?'• Packaging: '+pk.n+' = '+rp(pk.p):'','','Harga per hampers: '+rp(per),'','Desain: (tulis dan jelaskan permintaan desain sesuai keinginanmu)','','Jumlah pesanan: ... set'].join('\n');const w=document.getElementById('wa');if(w)w.href='https://wa.me/6282234311991?text='+encodeURIComponent(window._txt)}
+sumEl.innerHTML=h;window._txt=orderTxt(['Hampers set, isi:',...sel.map(([x,n])=>'• '+x.n+' × '+n+' = '+rp(x.p*n)),pk?'• Packaging: '+pk.n+' = '+rp(pk.p):'• Packaging: (belum dipilih)'],['Harga per hampers: '+rp(per),'Jumlah pesanan: '+pkSel.n+' set','Total: '+rp(tot)]);const w=document.getElementById('wa');if(w)w.href='https://wa.me/6282234311991?text='+encodeURIComponent(window._txt)}
 function viewHampers(m){m.append(E('h2','','Bikin Hampers'));m.append(E('p','hint','Pilih isi, jumlahnya, dan satu packaging. Harganya langsung dihitung.'));m.append(E('p','hint','<b>Salin dan paste ke WA admin untuk mendapatkan potongan harga set.</b>'));
 items.forEach((x,i)=>{q[i]=q[i]||0;const r=E('div','row'),n=E('div','n','<b>'+esc(x.n)+'</b><span>'+(x.p?rp(x.p):'Harga menyusul')+'</span>');if(x.f){const t=new Image();t.src=FOTO[x.f][0];t.alt='';t.className='th';t.loading='lazy';r.append(t)}else r.append(E('div','th',esc(x.n[0])));r.append(n);
 r.append(stepper(i,()=>q[i],v=>q[i]=v));m.append(r)});
@@ -236,6 +237,7 @@ pks.forEach((x,i)=>{const l=E('label','','<input type="radio" name="pk"> '+esc(x
 const j=E('div','row');j.style.marginTop='14px';j.append(E('div','n','<b>Jumlah hampers</b>'));
 const inp=E('input');inp.type='number';inp.min=1;inp.value=pkSel.n;inp.id='jml';inp.oninput=()=>{pkSel.n=Math.max(1,parseInt(inp.value)||1);calc()};j.append(inp);m.append(j);
 const s=E('div','sum');sumEl=E('div');s.append(sumEl);
+const fm=E('div','');fm.style.marginTop='14px';fm.innerHTML='<label class="fl">Nama kamu<input id="hn" type="text" maxlength="60" placeholder="Nama"></label><label class="fl">Alamat pengiriman<textarea id="ha" maxlength="300" placeholder="Alamat lengkap, kota, kode pos, no. HP penerima" style="display:block;min-height:80px"></textarea></label><label class="fl">Catatan desain<textarea id="hd" maxlength="500" placeholder="Tulis dan jelaskan permintaan desain sesuai keinginanmu" style="display:block"></textarea></label>';fm.querySelectorAll('input,textarea').forEach(e=>{e.value=HV[e.id]||'';e.oninput=()=>{HV[e.id]=e.value;calc()}});s.append(fm);
 const cp=E('a','cp','Salin ringkasan & kirim WA ke admin');cp.target='_blank';cp.rel='noopener';cp.id='wa';const ta=E('textarea');ta.hidden=true;ta.readOnly=true;
 cp.onclick=()=>{try{navigator.clipboard.writeText(window._txt)}catch(e){}};
 s.append(cp,ta);m.append(s);calc()}
