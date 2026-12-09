@@ -115,7 +115,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offs
 <div class="bar" style="cursor:pointer" onclick="tab='Home';draw();window.scrollTo(0,0)"><img class="logo" src="logo.png" alt="Logo Ulfa Aene Sewing & Craft" width="54" height="54"><b>ULFA AENE SEWING &amp; CRAFT</b></div>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <section class="hero"><div class="nh"><svg class="ar2" style="left:17.7%" width="40" height="36" viewBox="-4 -8 112 100" aria-hidden="true"><g transform="translate(104 0) scale(-1 1)"><path d="M14 84C10 56 28 37 50 37C67 37 72 54 63 64C54 73 38 67 37 49C37 31 55 16 76 15" fill="none" stroke="#e8a3c6" stroke-width="8" stroke-linecap="round"/><path transform="translate(84 15) rotate(-78) scale(1.9)" d="M0 8C-9 1-9-7-4-7C-1-7 0-5 0-4C0-5 1-7 4-7C9-7 9 1 0 8Z" fill="#e8a3c6"/></g></svg><span>pilih menu di sini</span></div>
-<div class="pol l"><img src="foto/tumbler-mini-02.jpg" alt=""></div><div class="pol r"><img src="foto/pouch-standar-07.jpg" alt=""></div>
+<div class="pol l"><img src="t/tumbler-mini-02.jpg" alt=""></div><div class="pol r"><img src="t/pouch-standar-07.jpg" alt=""></div>
 <svg class="fl" style="left:20%;top:62px" width="26" height="26" viewBox="-13 -13 26 26"><use href="#sp"/></svg>
 <svg class="fl" style="right:8%;top:30px" width="44" height="44" viewBox="-20 -20 40 40"><use href="#flw"/></svg>
 <svg class="fl" style="left:16%;bottom:22px" width="34" height="34" viewBox="-18 -18 36 36"><use href="#flw" opacity=".8"/></svg>
@@ -130,7 +130,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offs
 <button type="button" class="hw v" onclick="tab='Packaging';draw();window.scrollTo(0,0)"><i>2</i><div><b>Pilih packagingnya</b><span>Ada hardbox, paperbag, dan mika. <u>Lihat di tab Packaging ›</u></span></div></button>
 <button type="button" class="hw" onclick="tab='Bikin Hampers';draw();window.scrollTo(0,0)"><i>3</i><div><b>Simulasi bikin hampers</b><span>Susun isi hampers dan lihat harganya langsung. <u>Coba di tab Bikin Hampers ›</u></span></div></button>
 <div class="hw v"><i>4</i><div><b>Salin &amp; chat admin ya</b><span>Tenang, ada potongan harga set untuk hampers! Salin ringkasannya lalu kirim ke admin.</span></div></div>
-</div><div class="gal"><div class="gs"><img src="foto/tumbler-ty-03.jpg" alt="Contoh produk" loading="lazy"><img src="foto/mukenah-silk-01.jpg" alt="Contoh produk" loading="lazy"><img src="foto/set-16.jpg" alt="Contoh produk" loading="lazy"><img src="foto/set-21.jpg" alt="Contoh produk" loading="lazy"></div></div><div class="go"><div class="gt">yuk, pilih produknya!</div><button class="gb" onclick="tab='Produk';draw();window.scrollTo(0,0)">KE TAB PRODUK ↑</button></div>
+</div><div class="gal"><div class="gs"><img src="t/tumbler-ty-03.jpg" alt="Contoh produk" loading="lazy"><img src="t/mukenah-silk-01.jpg" alt="Contoh produk" loading="lazy"><img src="t/set-16.jpg" alt="Contoh produk" loading="lazy"><img src="t/set-21.jpg" alt="Contoh produk" loading="lazy"></div></div><div class="go"><div class="gt">yuk, pilih produknya!</div><button class="gb" onclick="tab='Produk';draw();window.scrollTo(0,0)">KE TAB PRODUK ↑</button></div>
 </section>
 <main id="v"></main>
 <footer>Harga dapat berubah. Desain dan bahan menyesuaikan pesanan.</footer>
@@ -185,7 +185,7 @@ const items=D.filter(x=>!isPk(x)),pks=D.filter(isPk);
 function tabsDraw(){const t=document.getElementById('tabs');t.innerHTML='';
 ['Produk','Packaging','Bikin Hampers'].forEach(n=>{const b=E('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',n===tab);b.onclick=()=>{tab=n;draw();window.scrollTo(0,0)};t.append(b)})}
 function carousel(f){const w=E('div','cw'),s=E('div','sl'),d=E('div','dots');
-FOTO[f].forEach((u,i)=>{const im=new Image();im.src=u;im.alt='Foto '+(i+1);im.loading=i?'lazy':'eager';s.append(im);d.append(E('i',i?'':'on'))});
+FOTO[f].forEach((u,i)=>{const im=new Image();im.src=u.replace(/^foto\//,'t/');im.decoding='async';im.alt='Foto '+(i+1);im.loading=i?'lazy':'eager';s.append(im);d.append(E('i',i?'':'on'))});
 const go=k=>s.scrollBy({left:k*s.clientWidth,behavior:'smooth'});
 [['l','‹',-1],['r','›',1]].forEach(([c,t,k])=>{const b=E('button','ar '+c,t);b.type='button';b.setAttribute('aria-label',k<0?'Foto sebelumnya':'Foto berikutnya');b.onclick=()=>go(k);w.append(b)});
 s.onscroll=()=>{const i=Math.round(s.scrollLeft/s.clientWidth);[...d.children].forEach((e,j)=>e.className=j===i?'on':'')};
@@ -204,7 +204,7 @@ cs.filter(c=>c===cat).forEach(c=>{const l=c===SC?SETS:items.filter(x=>x.c===c);i
 const g=grid(l);if(false){const b=E('div','bx');b.append(g);s.append(b)}else s.append(g);m.append(s)});const i=cs.indexOf(cat),pn=E('div','pn');[[i-1,'← Previous: '],[i+1,'Next: ']].forEach(([j,t],k)=>{const bt=E('button','',j>=0&&j<cs.length?(k?t+esc(cs[j])+' →':t+esc(cs[j])):'');if(!(j>=0&&j<cs.length)){bt.style.visibility='hidden';bt.textContent='-'}else bt.onclick=()=>{cat=cs[j];draw();window.scrollTo(0,0);const c=document.querySelector('.chips button[aria-pressed=true]');if(c)c.scrollIntoView({inline:'center',block:'nearest'})};pn.append(bt)});m.append(pn)}
 function viewCart(m){const s=E('section','cs p3');s.append(E('h2','','Keranjang'));const ids=Object.keys(CART).filter(i=>D[i]);
 if(!ids.length){s.append(E('p','hint','Keranjang masih kosong.'));const b=E('button','cp','Lihat produk');b.type='button';b.onclick=()=>{tab='Produk';draw();window.scrollTo(0,0)};s.append(b);m.append(s);return}
-ids.forEach(i=>{const x=D[i],r=E('div','row'),n=E('div','n','<b>'+esc(x.n)+'</b><span>'+rp(x.p)+' × '+CART[i]+' = '+rp(x.p*CART[i])+'</span>');if(x.f&&FOTO[x.f]){const t=new Image();t.src=FOTO[x.f][0];t.alt='';t.className='th';r.append(t)}r.append(n);
+ids.forEach(i=>{const x=D[i],r=E('div','row'),n=E('div','n','<b>'+esc(x.n)+'</b><span>'+rp(x.p)+' × '+CART[i]+' = '+rp(x.p*CART[i])+'</span>');if(x.f&&FOTO[x.f]){const t=new Image();t.src=FOTO[x.f][0].replace(/^foto\//,'t/');t.alt='';t.className='th';r.append(t)}r.append(n);
 r.append(stepper(i,()=>cQty(i),v=>{cSet(i,v);if(!v)draw();else{n.innerHTML='<b>'+esc(x.n)+'</b><span>'+rp(x.p)+' × '+cQty(i)+' = '+rp(x.p*cQty(i))+'</span>';cUpd()}}));s.append(r)});
 const sm=E('div','sum');sm.id='csum';s.append(sm);
 const f=E('div','sum');f.innerHTML='<label class="fl">Nama kamu<input id="cn" type="text" maxlength="60" placeholder="Nama"></label><label class="fl">Alamat pengiriman<textarea id="ca" maxlength="300" placeholder="Alamat lengkap, kota, kode pos, no. HP penerima" style="display:block;min-height:80px"></textarea></label><label class="fl">Catatan desain (opsional)<textarea id="cd" maxlength="500" placeholder="Tulis dan jelaskan permintaan desain sesuai keinginanmu" style="display:block"></textarea></label>';s.append(f);
@@ -230,7 +230,7 @@ if(!sel.length&&!pk)h='<p class="hint">Pilih isi hampers dan packaging.</p>';
 else h+='<hr style="border:0;border-top:1px solid var(--line)"><p><b>Harga per hampers</b><b>'+rp(per)+'</b></p><p><span>Jumlah hampers</span><span>'+pkSel.n+'</span></p><p><b>Total</b><span class="tot">'+rp(tot)+'</span></p>';
 sumEl.innerHTML=h;window._txt=orderTxt(['Hampers set, isi:',...sel.map(([x,n])=>'• '+x.n+' × '+n+' = '+rp(x.p*n)),pk?'• Packaging: '+pk.n+' = '+rp(pk.p):'• Packaging: (belum dipilih)'],['Harga per hampers: '+rp(per),'Jumlah pesanan: '+pkSel.n+' set','Total: '+rp(tot)]);const w=document.getElementById('wa');if(w)w.href='https://wa.me/6282234311991?text='+encodeURIComponent(window._txt)}
 function viewHampers(m){m.append(E('h2','','Bikin Hampers'));m.append(E('p','hint','Pilih isi, jumlahnya, dan satu packaging. Harganya langsung dihitung.'));m.append(E('p','hint','<b>Salin dan paste ke WA admin untuk mendapatkan potongan harga set.</b>'));
-items.forEach((x,i)=>{q[i]=q[i]||0;const r=E('div','row'),n=E('div','n','<b>'+esc(x.n)+'</b><span>'+(x.p?rp(x.p):'Harga menyusul')+'</span>');if(x.f){const t=new Image();t.src=FOTO[x.f][0];t.alt='';t.className='th';t.loading='lazy';r.append(t)}else r.append(E('div','th',esc(x.n[0])));r.append(n);
+items.forEach((x,i)=>{q[i]=q[i]||0;const r=E('div','row'),n=E('div','n','<b>'+esc(x.n)+'</b><span>'+(x.p?rp(x.p):'Harga menyusul')+'</span>');if(x.f){const t=new Image();t.src=FOTO[x.f][0].replace(/^foto\//,'t/');t.alt='';t.className='th';t.loading='lazy';r.append(t)}else r.append(E('div','th',esc(x.n[0])));r.append(n);
 r.append(stepper(i,()=>q[i],v=>q[i]=v));m.append(r)});
 m.append(E('h2','','Packaging'));const p=E('div','pk');
 pks.forEach((x,i)=>{const l=E('label','','<input type="radio" name="pk"> '+esc(x.n)+' · '+rp(x.p));l.firstChild.checked=pkSel.pk===i;l.firstChild.onchange=()=>{pkSel.pk=i;calc()};p.append(l)});m.append(p);
